@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Great Zimbabwe University Transport</title>
+    <link rel="stylesheet" href="{% static 'Transport/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'Transport/images/gzu_logo.png' %}" alt="GZU Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'request_booking' %}">Book a Ride</a></li>
+                <li><a href="{% url 'dashboard' %}">Schedule</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

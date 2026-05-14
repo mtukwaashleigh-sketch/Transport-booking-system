@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Bookings</h1>
+<ul>
+    {% for booking in bookings %}
+        <li>
+            {{ booking.vehicle.plate_number }} - {{ booking.date }} - {{ booking.status }}
+            {% if booking.status == "Pending" and user.is_staff %}
+                <a href="{% url 'approve_booking' booking.id %}">Approve</a> |
+                <a href="{% url 'reject_booking' booking.id %}">Reject</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No bookings yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

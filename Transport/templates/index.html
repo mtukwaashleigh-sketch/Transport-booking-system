@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+    <h1>Great Zimbabwe University Transport</h1>
+    <p>Welcome to Great Zimbabwe University Transport – Reliable and Convenient Campus Transportation.</p>
+    <a href="{% url 'request_booking' %}" class="btn">Book a Ride</a>
+    <div class="bus-image">
+        <img src="{% static 'Transport/images/bus.jpg' %}" alt="Campus Bus">
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h2>Book a Ride</h2>
+        <p>Easily book your shuttle ride online.</p>
+    </div>
+    <div class="feature">
+        <h2>Check Schedule</h2>
+        <p>View and plan your travel with our updated timetable.</p>
+    </div>
+    <div class="feature">
+        <h2>Contact Us</h2>
+        <p>Reach out to our transport team for assistance.</p>
+    </div>
+</section>
+{% endblock %}

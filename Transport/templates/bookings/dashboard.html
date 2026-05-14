@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upcoming Approved Bookings</h2>
+<ul>
+  {% for booking in upcoming %}
+    <li>{{ booking.date }} - {{ booking.vehicle.plate_number }} ({{ booking.requester.username }})</li>
+  {% empty %}
+    <li>No upcoming bookings</li>
+  {% endfor %}
+</ul>
+{% endblock %}
