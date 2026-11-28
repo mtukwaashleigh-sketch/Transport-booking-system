@@ -26,8 +26,7 @@ Project Structure
 - "Transport/" – Main application containing models, views, forms, URLs and templates.
 - "myproject/" – Django project configuration.
 - "manage.py" – Django management utility.
-- "db.sqlite3" – Local demonstration database.
-
+- The database is created locally when migrations are applied. The demonstration database is not included in the repository.
 Running the Project
 
 1. Clone the repository.
