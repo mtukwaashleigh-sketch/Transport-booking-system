@@ -31,11 +31,32 @@ Project Structure
 Running the Project
 
 1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install Django.
-4. Run database migrations using "python manage.py migrate".
-5. Start the development server using "python manage.py runserver".
-6. Open "http://127.0.0.1:8000/" in your browser.
+
+2. Create a Python virtual environment:
+   
+   python -m venv venv
+
+3. Activate the environment:
+   
+   # Windows
+venv\Scripts\activate
+
+# macOS/Linux
+source venv/bin/activate
+
+4. Install the required dependencies:
+   
+   pip install -r requirements.txt
+
+5. Apply database migrations:
+   
+   python manage.py migrate
+
+6. Start the development server:
+   
+   python manage.py runserver
+
+7. Open "http://127.0.0.1:8000/" in your browser.
 
 Project Status
 
