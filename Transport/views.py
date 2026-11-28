@@ -30,6 +30,7 @@ def booking_list(request):
     bookings = Booking.objects.all().order_by("-date")
     return render(request, "bookings/booking_list.html", {"bookings": bookings})
 
+@require_POST
 @user_passes_test(lambda u: u.is_staff)
 def approve_booking(request, booking_id):
     booking = get_object_or_404(Booking, id=booking_id)
