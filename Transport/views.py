@@ -1,15 +1,17 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import Booking
 from .forms import BookingForm
 
 def home(request):
     return render(request, "index.html")
 
+@login_required 
 def dashboard(request):
     upcoming = Booking.objects.filter(status="Approved").order_by("date")
     return render(request, "bookings/dashboard.html", {"upcoming": upcoming})
 
+@login_required
 def request_booking(request):
     if request.method == "POST":
         form = BookingForm(request.POST)
@@ -22,6 +24,7 @@ def request_booking(request):
         form = BookingForm()
     return render(request, "bookings/request_booking.html", {"form": form})
 
+@login_required
 def booking_list(request):
     bookings = Booking.objects.all().order_by("-date")
     return render(request, "bookings/booking_list.html", {"bookings": bookings})
